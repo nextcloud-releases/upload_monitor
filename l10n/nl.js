@@ -16,7 +16,7 @@ OC.L10N.register(
     "Watched folder %1$s no longer exists" : "Bewaakte map %1$s bestaat niet meer",
     "The folder %1$s could not be found anymore. You may want to remove this watch rule." : "De map %1$s kan niet meer worden gevonden. Misschien wil je deze bewakingsregel verwijderen.",
     "Monitor directories for upload inactivity" : "Melding als er een tijd niets in een map wordt geüpload",
-    "Monitor directories for file upload inactivity and receive notifications when no new files have been uploaded within a configured time period." : "Bewaak mappen en krijg een melding als er binnen een ingestelde periode geen nieuwe bestanden zijn geüpload.",
+    "Monitor directories for file upload inactivity and receive notifications when no new files have been uploaded within a configured time period." : "Bewaak mappen en krijg een melding als er binnen een geconfigureerde periode geen nieuwe bestanden zijn geüpload.",
     "Failed to load watch rules" : "Kan bewakingsregels niet laden",
     "Select folder to watch" : "Te bewaken map selecteren",
     "Choose" : "Kiezen",
