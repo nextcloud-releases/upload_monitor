@@ -21,14 +21,14 @@ use Override;
 use Psr\Log\LoggerInterface;
 
 class CheckInactivity extends TimedJob {
-	private const RENOTIFY_INTERVAL_DAYS = 7;
+	private const int RENOTIFY_INTERVAL_DAYS = 7;
 
 	public function __construct(
 		ITimeFactory $time,
-		private RuleMapper $ruleMapper,
-		private IRootFolder $rootFolder,
-		private INotificationManager $notificationManager,
-		private LoggerInterface $logger,
+		private readonly RuleMapper $ruleMapper,
+		private readonly IRootFolder $rootFolder,
+		private readonly INotificationManager $notificationManager,
+		private readonly LoggerInterface $logger,
 	) {
 		parent::__construct($time);
 		// Run once daily (24 hours = 86400 seconds)

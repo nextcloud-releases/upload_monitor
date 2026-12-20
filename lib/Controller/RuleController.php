@@ -28,21 +28,21 @@ use OCP\IL10N;
 use OCP\IRequest;
 
 class RuleController extends OCSController {
-	private const MAX_THRESHOLD_DAYS = 3650;
-	private const MAX_RULES_PER_USER = 100;
-	private const MAX_PATH_LENGTH = 4000;
+	private const int MAX_THRESHOLD_DAYS = 3650;
+	private const int MAX_RULES_PER_USER = 100;
+	private const int MAX_PATH_LENGTH = 4000;
 
-	private ICache $cache;
-	private Folder $userFolder;
+	private readonly ICache $cache;
+	private readonly Folder $userFolder;
 
 	public function __construct(
 		string $appName,
 		IRequest $request,
-		private RuleMapper $ruleMapper,
+		private readonly RuleMapper $ruleMapper,
 		IRootFolder $rootFolder,
-		private IL10N $l,
+		private readonly IL10N $l,
 		ICacheFactory $cacheFactory,
-		private string $userId,
+		private readonly string $userId,
 	) {
 		parent::__construct($appName, $request);
 		$this->cache = $cacheFactory->createDistributed(Application::APP_ID);
@@ -53,7 +53,7 @@ class RuleController extends OCSController {
 	#[ApiRoute(verb: 'GET', url: '/api/v1/rules')]
 	public function index(): DataResponse {
 		$rules = $this->ruleMapper->findAllByUser($this->userId);
-		return new DataResponse(array_map(fn (Rule $r) => $this->serializeRule($r), $rules));
+		return new DataResponse(array_map($this->serializeRule(...), $rules));
 	}
 
 	#[NoAdminRequired]

@@ -29,7 +29,7 @@ class CheckInactivityTest extends TestCase {
 	private ITimeFactory&MockObject $timeFactory;
 	private CheckInactivity $job;
 
-	private const NOW = 1000000;
+	private const int NOW = 1000000;
 
 	protected function setUp(): void {
 		parent::setUp();

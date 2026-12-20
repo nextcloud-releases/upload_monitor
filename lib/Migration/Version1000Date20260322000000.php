@@ -11,7 +11,7 @@ namespace OCA\UploadMonitor\Migration;
 
 use Closure;
 use OCP\DB\ISchemaWrapper;
-use OCP\DB\Types;
+use OCP\DB\Schema\ColumnType;
 use OCP\Migration\Attributes\CreateTable;
 use OCP\Migration\IOutput;
 use OCP\Migration\SimpleMigrationStep;
@@ -27,31 +27,31 @@ class Version1000Date20260322000000 extends SimpleMigrationStep {
 		if (!$schema->hasTable('upload_monitor_rules')) {
 			$table = $schema->createTable('upload_monitor_rules');
 
-			$table->addColumn('id', Types::STRING, [
+			$table->addColumn('id', ColumnType::String, [
 				'notnull' => true,
 				'length' => 64,
 			]);
-			$table->addColumn('user_id', Types::STRING, [
+			$table->addColumn('user_id', ColumnType::String, [
 				'notnull' => true,
 				'length' => 64,
 			]);
-			$table->addColumn('directory_path', Types::STRING, [
+			$table->addColumn('directory_path', ColumnType::String, [
 				'notnull' => true,
 				'length' => 4000,
 			]);
-			$table->addColumn('directory_path_hash', Types::STRING, [
+			$table->addColumn('directory_path_hash', ColumnType::String, [
 				'notnull' => true,
 				'length' => 64,
 			]);
-			$table->addColumn('threshold_days', Types::INTEGER, [
+			$table->addColumn('threshold_days', ColumnType::Integer, [
 				'notnull' => true,
 				'unsigned' => true,
 			]);
-			$table->addColumn('last_upload_at', Types::INTEGER, [
+			$table->addColumn('last_upload_at', ColumnType::Integer, [
 				'notnull' => false,
 				'unsigned' => true,
 			]);
-			$table->addColumn('last_notified_at', Types::INTEGER, [
+			$table->addColumn('last_notified_at', ColumnType::Integer, [
 				'notnull' => false,
 				'unsigned' => true,
 			]);
