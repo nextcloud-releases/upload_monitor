@@ -27,14 +27,14 @@ use Psr\Log\LoggerInterface;
 class FileCreatedListener implements IEventListener {
 	public const CACHE_KEY = 'all_rules';
 
-	private ICache $cache;
+	private readonly ICache $cache;
 
 	public function __construct(
-		private RuleMapper $ruleMapper,
-		private ITimeFactory $timeFactory,
-		private LoggerInterface $logger,
-		private IUserMountCache $userMountCache,
-		private INotificationManager $notificationManager,
+		private readonly RuleMapper $ruleMapper,
+		private readonly ITimeFactory $timeFactory,
+		private readonly LoggerInterface $logger,
+		private readonly IUserMountCache $userMountCache,
+		private readonly INotificationManager $notificationManager,
 		ICacheFactory $cacheFactory,
 	) {
 		$this->cache = $cacheFactory->createDistributed(Application::APP_ID);

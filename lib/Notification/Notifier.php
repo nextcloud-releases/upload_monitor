@@ -19,8 +19,8 @@ use Override;
 
 class Notifier implements INotifier {
 	public function __construct(
-		private IFactory $l10nFactory,
-		private IURLGenerator $urlGenerator,
+		private readonly IFactory $l10nFactory,
+		private readonly IURLGenerator $urlGenerator,
 	) {
 	}
 

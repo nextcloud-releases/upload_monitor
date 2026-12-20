@@ -11,7 +11,7 @@ namespace OCA\UploadMonitor\Db;
 
 use JsonSerializable;
 use OCP\AppFramework\Db\SnowflakeAwareEntity;
-use OCP\DB\Types;
+use OCP\DB\Schema\ColumnType;
 use Override;
 
 /**
@@ -36,13 +36,13 @@ class Rule extends SnowflakeAwareEntity implements JsonSerializable {
 	protected ?int $lastNotifiedAt = null;
 
 	public function __construct() {
-		$this->addType('id', Types::STRING);
-		$this->addType('userId', Types::STRING);
-		$this->addType('directoryPath', Types::STRING);
-		$this->addType('directoryPathHash', Types::STRING);
-		$this->addType('thresholdDays', Types::INTEGER);
-		$this->addType('lastUploadAt', Types::INTEGER);
-		$this->addType('lastNotifiedAt', Types::INTEGER);
+		$this->addType('id', ColumnType::String);
+		$this->addType('userId', ColumnType::String);
+		$this->addType('directoryPath', ColumnType::String);
+		$this->addType('directoryPathHash', ColumnType::String);
+		$this->addType('thresholdDays', ColumnType::Integer);
+		$this->addType('lastUploadAt', ColumnType::Integer);
+		$this->addType('lastNotifiedAt', ColumnType::Integer);
 	}
 
 	public function setDirectoryPath(string $directoryPath): void {
